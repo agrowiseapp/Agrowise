@@ -46,11 +46,13 @@ import {
   adminDeleteGroupChatMessage
 } from "../../api/CommentsApi";
 import { getPendingReportsCountApi } from "../../api/GroupChatApi";
+import { getFeedbackApi, resolveFeedbackApi } from "../../api/FeedbackApi";
 
 function EnhancedReportsCard() {
   // 1) Data
   const [commentReports, setCommentReports] = useState([]);
   const [groupChatReports, setGroupChatReports] = useState([]);
+  const [feedback, setFeedback] = useState([]);
   const [currentTab, setCurrentTab] = useState(0);
   const [loading, setLoading] = useState(false);
   const [actionLoading, setActionLoading] = useState(false);
@@ -94,13 +96,15 @@ function EnhancedReportsCard() {
       const token = User.Token;
 
       // Load both types of reports
-      const [commentResponse, groupChatResponse] = await Promise.all([
+      const [commentResponse, groupChatResponse, feedbackResponse] = await Promise.all([
         getReportComments(url, token),
-        getGroupChatReports(url, token)
+        getGroupChatReports(url, token),
+        getFeedbackApi(url, token)
       ]);
 
       const commentData = await commentResponse.json();
       const groupChatData = await groupChatResponse.json();
+      const feedbackData = await feedbackResponse.json();
 
       console.log("Comment Reports:", commentData);
       console.log("Group Chat Reports:", groupChatData);
@@ -111,6 +115,10 @@ function EnhancedReportsCard() {
 
       if (groupChatData?.resultCode === 0) {
         setGroupChatReports(groupChatData.response?.reports || []);
+      }
+
+      if (feedbackData?.resultCode === 0) {
+        setFeedback(feedbackData.response?.feedback || []);
       }
 
     } catch (error) {
@@ -177,6 +185,30 @@ function EnhancedReportsCard() {
     } catch (error) {
       console.error("Error updating report status:", error);
       setError("Failed to update report status. Please try again.");
+    } finally {
+      setActionLoading(false);
+    }
+  };
+
+  const handleResolveFeedback = async (feedbackId) => {
+    setActionLoading(true);
+    setError("");
+    setSuccess("");
+
+    try {
+      const url = settings["appSettings :"].baseUrl;
+      const response = await resolveFeedbackApi(url, feedbackId, User.Token);
+      const data = await response.json();
+
+      if (data?.resultCode === 0) {
+        setSuccess("Το μήνυμα σημειώθηκε ως επιλυμένο");
+        await loadAllReports();
+        await refreshPendingReportsCount();
+      } else {
+        setError(data?.message || "Η ενημέρωση απέτυχε");
+      }
+    } catch (error) {
+      setError("Η ενημέρωση απέτυχε. Δοκιμάστε ξανά.");
     } finally {
       setActionLoading(false);
     }
@@ -394,6 +426,56 @@ function EnhancedReportsCard() {
     </Box>
   );
 
+  const renderFeedback = () => (
+    <Box>
+      {feedback.length === 0 ? (
+        <Typography variant="body2" color="textSecondary" textAlign="center" py={3}>
+          Δεν υπάρχουν μηνύματα χρηστών
+        </Typography>
+      ) : (
+        feedback.map((item) => (
+          <Box key={item._id} sx={{ border: 1, borderColor: 'grey.300', borderRadius: 2, p: 2, mb: 2 }}>
+            <Box display="flex" justifyContent="space-between" alignItems="center" mb={1}>
+              <Chip
+                label={item.category}
+                color={item.category === "Ασφάλεια παιδιών" ? "error" : "primary"}
+                size="small"
+              />
+              <Chip
+                label={getStatusText(item.status)}
+                color={getStatusColor(item.status)}
+                size="small"
+              />
+            </Box>
+            <Typography variant="body2" sx={{ whiteSpace: "pre-wrap", overflowWrap: "anywhere" }}>
+              {item.message}
+            </Typography>
+            <Typography variant="caption" color="textSecondary" display="block" mt={1}>
+              {item.userId
+                ? `${item.userId.firstName} ${item.userId.lastName} (${item.userId.email})`
+                : "Διαγραμμένος χρήστης"}
+              {" - "}
+              {new Date(item.createdAt).toLocaleString('el-GR')}
+            </Typography>
+            {item.status === "pending" && (
+              <Button
+                size="small"
+                variant="outlined"
+                color="success"
+                startIcon={<CheckIcon />}
+                onClick={() => handleResolveFeedback(item._id)}
+                disabled={actionLoading}
+                sx={{ mt: 1 }}
+              >
+                Επιλύθηκε
+              </Button>
+            )}
+          </Box>
+        ))
+      )}
+    </Box>
+  );
+
   return (
     <>
       {loading ? (
@@ -451,12 +533,18 @@ function EnhancedReportsCard() {
                   icon={<ChatIcon />}
                   iconPosition="start"
                 />
+                <Tab
+                  label={`Μηνύματα χρηστών (${feedback.length})`}
+                  icon={<FlagIcon />}
+                  iconPosition="start"
+                />
               </Tabs>
             </Box>
 
             {/* Content */}
             {currentTab === 0 && renderCommentReports()}
             {currentTab === 1 && renderGroupChatReports()}
+            {currentTab === 2 && renderFeedback()}
           </CardContent>
         </MainCard>
       )}

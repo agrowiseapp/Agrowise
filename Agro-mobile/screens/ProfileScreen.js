@@ -35,6 +35,7 @@ import { deleteUserApi, editUserApi } from "../apis/LoginApi";
 import SubBottomScreen from "../components/subscriptions/SubBottomScreen";
 import useRevenueCat from "../hooks/useRevenueCat";
 import { clearSession } from "../utils/session";
+import FeedbackModal from "../components/feedback/FeedbackModal";
 
 const AnimatedView = createAnimatableComponent(AnimatableView);
 
@@ -62,6 +63,7 @@ const ProfileScreen = ({}) => {
   const [isProMember, setisProMember] = useState(false);
   const [openSubBottomScreen, setopenSubBottomScreen] = useState(false);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [feedbackVisible, setFeedbackVisible] = useState(false);
 
   // 2) UseEffects
   useEffect(() => {
@@ -394,6 +396,16 @@ const ProfileScreen = ({}) => {
                 <Text style={styles.logoutButtonText}>Αποσύνδεση</Text>
               </View>
             </TouchableOpacity>
+
+            <TouchableOpacity
+              style={[styles.buttonBase, styles.editButton]}
+              onPress={() => setFeedbackVisible(true)}
+            >
+              <View style={styles.buttonInnerView}>
+                <Ionicons name="flag-outline" size={20} color="black" />
+                <Text style={styles.editText}>Αναφορά / Σχόλια</Text>
+              </View>
+            </TouchableOpacity>
           </View>
 
           {!isProMember ? (
@@ -599,6 +611,11 @@ const ProfileScreen = ({}) => {
           )}
         </ScrollView>
       </SafeAreaView>
+
+      <FeedbackModal
+        visible={feedbackVisible}
+        onClose={() => setFeedbackVisible(false)}
+      />
 
       {/* Bottom Sheet 1*/}
       <BottomSheet

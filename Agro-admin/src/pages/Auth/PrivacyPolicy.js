@@ -190,6 +190,40 @@ function PrivacyPolicy() {
             </Grid>
           </Grid>
         </Grid>
+
+        {/* Child Safety Standards (CSAE) */}
+        <Grid item xs={12} style={{ marginTop: 50, marginBottom: 30 }}>
+          <Grid container>
+            <Grid item xs={12}>
+              <Typography
+                variant="h6"
+                style={{ marginBottom: 2, marginTop: 10 }}
+              >
+                Πρότυπα Ασφάλειας Παιδιών (Child Safety Standards - CSAE)
+              </Typography>
+            </Grid>
+
+            <Grid item xs={12} style={{ marginTop: 10 }}>
+              Η εφαρμογή Agrowise τηρεί πολιτική μηδενικής ανοχής απέναντι στη
+              Σεξουαλική Κακοποίηση και Εκμετάλλευση Παιδιών (CSAE) και στο
+              Υλικό Σεξουαλικής Κακοποίησης Παιδιών (CSAM). Απαγορεύεται ρητά η
+              δημοσίευση, η κοινοποίηση ή η προώθηση οποιουδήποτε σχετικού
+              περιεχομένου. Οποιαδήποτε παραβίαση οδηγεί σε άμεση διαγραφή του
+              περιεχομένου, μόνιμο αποκλεισμό του λογαριασμού και αναφορά στις
+              αρμόδιες αρχές. Οι χρήστες μπορούν να αναφέρουν περιστατικά εντός
+              της εφαρμογής ή στο email: JPEROULAKIS2010@GMAIL.COM.
+            </Grid>
+
+            <Grid item xs={12} style={{ marginTop: 10 }}>
+              English: Agrowise strictly prohibits Child Sexual Abuse and
+              Exploitation (CSAE) and Child Sexual Abuse Material (CSAM). Any
+              violation will result in immediate content removal, permanent
+              account termination, and reporting to the relevant authorities. To
+              report child safety concerns, users can report directly within the
+              app or contact us at JPEROULAKIS2010@GMAIL.COM.
+            </Grid>
+          </Grid>
+        </Grid>
       </Grid>
     </React.Fragment>
   );

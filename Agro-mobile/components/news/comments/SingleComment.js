@@ -549,6 +549,18 @@ const SingleComment = ({
                         <TouchableOpacity
                           style={styles.checkBoxContainer}
                           onPress={() => {
+                            setreportReason("Ασφάλεια παιδιών");
+                          }}
+                        >
+                          <CheckBox
+                            checked={reportReason == "Ασφάλεια παιδιών"}
+                            checkedColor={colors.Main[500]}
+                          />
+                          <Text>Ασφάλεια παιδιών</Text>
+                        </TouchableOpacity>
+                        <TouchableOpacity
+                          style={styles.checkBoxContainer}
+                          onPress={() => {
                             setreportReason("Προσβλητικό περιεχόμενο");
                           }}
                         >
@@ -689,6 +701,20 @@ const SingleComment = ({
 
                         {/* reasons for report */}
                         <View>
+                          <TouchableOpacity
+                            style={styles.checkBoxContainer}
+                            onPress={() => {
+                              setreportReason("Ασφάλεια παιδιών");
+                            }}
+                          >
+                            <CheckBox
+                              checked={
+                                reportReason == "Ασφάλεια παιδιών"
+                              }
+                              checkedColor={colors.Main[500]}
+                            />
+                            <Text>Ασφάλεια παιδιών</Text>
+                          </TouchableOpacity>
                           <TouchableOpacity
                             style={styles.checkBoxContainer}
                             onPress={() => {

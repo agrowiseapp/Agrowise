@@ -2,6 +2,7 @@
 const mongoose = require("mongoose");
 const GroupChat = require("../models/groupchat");
 const MessageReport = require("../models/messageReport");
+const Feedback = require("../models/feedback");
 const { createResponse } = require("../utils/responseUtils");
 
 // 2) Message Cleanup Middleware Configuration
@@ -565,9 +566,11 @@ exports.get_pending_reports_count = async (req, res, next) => {
     console.log('📊 Fetching pending reports count...');
 
     // Count reports with status "pending"
-    const pendingCount = await MessageReport.countDocuments({
-      status: "pending"
-    });
+    const [pendingReports, pendingFeedback] = await Promise.all([
+      MessageReport.countDocuments({ status: "pending" }),
+      Feedback.countDocuments({ status: "pending" }),
+    ]);
+    const pendingCount = pendingReports + pendingFeedback;
 
     console.log(`✅ Pending reports count: ${pendingCount}`);
 

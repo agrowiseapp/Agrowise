@@ -31,6 +31,7 @@ const passwordRoutes = require("./api/routes/resetPassword");
 const uploadRoutes = require("./api/routes/upload");
 const configRoutes = require("./api/routes/config");
 const groupChatRoutes = require("./api/routes/groupchat");
+const feedbackRoutes = require("./api/routes/feedback");
 
 // Conect to Database (MongoDB) with Mongoose
 const Atlas_connection_string = process.env.MONGO_CONNECTION_STRING;
@@ -82,6 +83,7 @@ app.use("/resetPassword", passwordResetLimiter, passwordRoutes); // Apply passwo
 app.use("/upload", uploadLimiter, uploadRoutes); // Apply upload rate limiting
 app.use("/api/config", configRoutes); // Config endpoint
 app.use("/groupchat", groupChatRoutes); // No rate limiting for group chat
+app.use("/feedback", feedbackRoutes);
 
 // Handle Errors
 app.use((req, res, next) => {

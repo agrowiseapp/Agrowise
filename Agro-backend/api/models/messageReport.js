@@ -34,6 +34,7 @@ const messageReportSchema = mongoose.Schema(
       type: String,
       required: true,
       enum: [
+        "Ασφάλεια παιδιών",
         "Ανάρμοστο περιεχόμενο",
         "Παρενόχληση ή εκφοβισμός",
         "Spam ή ανεπιθύμητα μηνύματα",
