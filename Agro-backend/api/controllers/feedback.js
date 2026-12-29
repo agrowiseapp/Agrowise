@@ -6,7 +6,7 @@ exports.create_feedback = async (req, res, next) => {
     const { category, message } = req.body;
 
     const feedback = await Feedback.create({
-      userId: req.userData.userId,
+      userId: req.userData?.userId,
       category,
       message,
     });

@@ -453,7 +453,7 @@ function EnhancedReportsCard() {
             <Typography variant="caption" color="textSecondary" display="block" mt={1}>
               {item.userId
                 ? `${item.userId.firstName} ${item.userId.lastName} (${item.userId.email})`
-                : "Διαγραμμένος χρήστης"}
+                : "Επισκέπτης ή διαγραμμένος χρήστης"}
               {" - "}
               {new Date(item.createdAt).toLocaleString('el-GR')}
             </Typography>

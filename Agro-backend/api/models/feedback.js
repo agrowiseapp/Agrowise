@@ -9,11 +9,8 @@ const FEEDBACK_CATEGORIES = [
 
 const feedbackSchema = mongoose.Schema(
   {
-    userId: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
-      required: true,
-    },
+    // Empty when sent by a guest
+    userId: { type: mongoose.Schema.Types.ObjectId, ref: "User" },
     category: { type: String, enum: FEEDBACK_CATEGORIES, required: true },
     message: { type: String, required: true, trim: true, maxlength: 2000 },
     status: { type: String, enum: ["pending", "resolved"], default: "pending" },
